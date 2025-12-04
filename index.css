@@ -1,0 +1,527 @@
+/* ------------------------------------- */
+/* 1. Global Styles and Reset */
+/* ------------------------------------- */
+
+:root {
+    --primary-color: #228B22; /* Forest Green, representing growth and expertise */
+    --secondary-color: #0077B6; /* Deep Blue, representing stability and tech */
+    --accent-color: #FFB703; /* Bright Yellow/Orange for highlights */
+    --text-dark: #1f2937;
+    --text-light: #f9fafb;
+    --background-light: #ffffff;
+    --background-dark: #f3f4f6;
+    --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --border-radius: 8px;
+    --font-family: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--background-light);
+    scroll-behavior: smooth;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3 {
+    margin-bottom: 0.5em;
+    font-weight: 700;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; color: var(--secondary-color); }
+h3 { font-size: 1.5rem; }
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #6b7280;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+/* ------------------------------------- */
+/* 2. Buttons */
+/* ------------------------------------- */
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+    border: 2px solid transparent;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-light);
+}
+
+.btn-primary:hover {
+    background-color: #1e7d1e; /* Slightly darker green */
+    box-shadow: 0 6px 12px rgba(34, 139, 34, 0.3);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    padding: 10px 20px; /* Adjust for border */
+}
+
+.btn-secondary:hover {
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+    box-shadow: 0 4px 8px rgba(0, 119, 182, 0.2);
+}
+
+
+/* ------------------------------------- */
+/* 3. Header & Navigation */
+/* ------------------------------------- */
+
+.header {
+    background-color: var(--background-light);
+    padding: 15px 0;
+    box-shadow: var(--shadow-light);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--secondary-color);
+    text-transform: uppercase;
+}
+
+.nav a {
+    margin-left: 25px;
+    color: var(--text-dark);
+    font-weight: 500;
+    padding: 5px 0;
+    position: relative;
+}
+
+.nav a:hover {
+    color: var(--primary-color);
+}
+
+/* Underline effect on hover */
+.nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.nav a:hover::after {
+    width: 100%;
+}
+
+
+/* ------------------------------------- */
+/* 4. Hero Section */
+/* ------------------------------------- */
+
+.hero {
+    background-color: var(--background-dark);
+    padding: 80px 0;
+    text-align: left;
+}
+
+.hero .container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    color: #4b5563;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ------------------------------------- */
+/* 5. Courses Section */
+/* ------------------------------------- */
+
+.courses {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.course-card {
+    background-color: var(--background-light);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: left;
+    border-top: 5px solid var(--primary-color);
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.2);
+}
+
+.course-icon {
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    margin-bottom: 15px;
+    display: block;
+}
+
+.course-card h3 {
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+}
+
+.course-card p {
+    color: #4b5563;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+}
+
+.course-link {
+    font-weight: 600;
+    display: inline-block;
+    color: var(--primary-color);
+    transition: color 0.2s;
+}
+
+.course-link:hover {
+    color: var(--secondary-color);
+}
+
+
+/* ------------------------------------- */
+/* 6. Call to Action (CTA) */
+/* ------------------------------------- */
+
+.cta {
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+    padding: 60px 0;
+    text-align: center;
+}
+
+.cta h2 {
+    color: var(--text-light);
+    margin-bottom: 10px;
+}
+
+.cta p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.enroll-form {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.enroll-form input {
+    padding: 12px 20px;
+    border-radius: var(--border-radius);
+    border: none;
+    font-size: 1rem;
+    flex-grow: 1;
+    min-width: 200px;
+}
+
+.enroll-form .btn-primary {
+    flex-shrink: 0;
+}
+
+/* ------------------------------------- */
+/* 7. About Section (Features) */
+/* ------------------------------------- */
+
+.about {
+    padding: 60px 0;
+    text-align: center;
+    background-color: var(--background-light);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.about-grid div {
+    padding: 30px;
+    background-color: var(--background-dark);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-light);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.about-grid h3 {
+    color: var(--text-dark);
+}
+
+.about-grid p {
+    color: #4b5563;
+}
+
+
+/* ------------------------------------- */
+/* 8. Footer */
+/* ------------------------------------- */
+
+.footer {
+    background-color: var(--text-dark);
+    color: var(--text-light);
+    padding: 40px 0 10px;
+    font-size: 0.9rem;
+}
+
+.footer .container {
+    padding-bottom: 20px;
+}
+
+.footer h4 {
+    color: var(--accent-color);
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 20px;
+}
+
+.footer-column {
+    min-width: 200px;
+    flex: 1;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li a {
+    color: var(--text-light);
+    opacity: 0.8;
+    display: block;
+    padding: 5px 0;
+    transition: opacity 0.2s;
+}
+
+.footer-column ul li a:hover {
+    opacity: 1;
+    color: var(--accent-color);
+}
+
+.contact-info p {
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.contact-info i {
+    margin-right: 10px;
+    color: var(--primary-color);
+    font-size: 1.1rem;
+}
+
+.social-links a {
+    color: var(--text-light);
+    font-size: 1.2rem;
+    margin-right: 15px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.social-links a:hover {
+    opacity: 1;
+    color: var(--primary-color);
+}
+
+.footer-bottom {
+    text-align: center;
+    color: #9ca3af;
+    font-size: 0.8rem;
+}
+
+/* ------------------------------------- */
+/* 9. Media Queries (Responsiveness) */
+/* ------------------------------------- */
+
+@media (max-width: 992px) {
+    .hero .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content {
+        order: 2;
+    }
+
+    .hero-image {
+        order: 1;
+        margin-bottom: 30px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Header adjustments for smaller screens */
+    .header .container {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav {
+        order: 2; /* Move navigation below logo and button on small screens */
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        margin: 15px 0;
+        padding-top: 10px;
+        border-top: 1px solid #e5e7eb;
+    }
+    
+    .nav a {
+        margin: 0 10px;
+    }
+    
+    .btn-primary {
+        order: 1;
+        flex-grow: 1;
+    }
+
+    /* CTA adjustments */
+    .enroll-form {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .enroll-form input,
+    .enroll-form .btn-primary {
+        width: 100%;
+    }
+
+    /* Footer adjustments */
+    .footer-grid {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-column {
+        min-width: 100%;
+    }
+
+    .contact-info p {
+        justify-content: center;
+    }
+
+    .social-links {
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    .social-links a {
+        margin: 0 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 { font-size: 2.2rem; }
+    h2 { font-size: 1.8rem; }
+    .hero { padding: 40px 0; }
+    .courses { padding: 40px 0; }
+    .nav a {
+        margin: 0 5px;
+        font-size: 0.9rem;
+    }
+}
